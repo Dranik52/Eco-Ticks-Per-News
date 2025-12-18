@@ -4,6 +4,7 @@ import requests
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 import random
+from telebot import types
 
 load_dotenv()
 
@@ -18,7 +19,12 @@ def send_welcome(message):
 
 @bot.message_handler(commands=['donat'])
 def send_donat(message):
-    bot.reply_to(message, "Вы можете поддержать природу скинув донат на эту карту ******. Спасибо за вашу помощь!")
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    btn1 = types.KeyboardButton("Новости")
+    btn2 = types.KeyboardButton("Помощь")
+    markup.add(btn1, btn2)
+    bot.reply_to(message, "Вы можете поддержать природу скинув донат.")
+
 
 @bot.message_handler(commands=['report'])
 def send_report(message):
